@@ -1,0 +1,114 @@
+/* =====================
+   REVIEW & CONFIRMATION PAGE STYLES
+   ===================== */
+
+.info-card {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.info-card__loading {
+  padding: 24px;
+  text-align: center;
+  color: var(--light-mid);
+}
+
+.info-card__dark {
+  background: var(--black);
+  color: var(--white);
+  padding: 24px;
+  position: relative;
+}
+
+.info-card__name {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.info-card__edit {
+  color: var(--light-mid);
+  font-size: 14px;
+  transition: color var(--trans);
+  text-decoration: none;
+}
+
+.info-card__edit:hover {
+  color: var(--white);
+}
+
+.info-card__light .info-card__edit {
+  color: var(--light-mid);
+}
+
+.info-card__light .info-card__edit:hover {
+  color: var(--black);
+}
+
+.info-card__line {
+  font-size: 13px;
+  color: var(--light-mid);
+  margin-bottom: 4px;
+}
+
+.info-card__light {
+  background: var(--bg);
+  padding: 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-card__courier {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-card__eta {
+  font-size: 12px;
+  color: var(--mid);
+}
+
+.info-card__free {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--black);
+  letter-spacing: 0.5px;
+}
+
+.payment-display {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.payment-display .info-card__edit {
+  margin-left: auto;
+}
+
+.cc-icon-lg {
+  font-size: 14px;
+  font-weight: 800;
+  padding: 8px 16px;
+  border-radius: 4px;
+  color: var(--white);
+  letter-spacing: 1px;
+  display: inline-block;
+  text-transform: uppercase;
+}
+
+.cc-icon-lg.mc { background: #eb001b; }
+.cc-icon-lg.visa { background: #0f1c3f; }
+.cc-icon-lg.pp { background: #003087; }

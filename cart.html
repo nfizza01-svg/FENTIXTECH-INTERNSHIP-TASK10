@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shopping Cart — Furnitur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <div class="page-header">
+    <h1 class="page-header__title">Shopping Cart</h1>
+    <p class="page-header__subtitle">This is your cart based on what you wanted to buy</p>
+  </div>
+
+  <div id="steps-root"></div>
+
+  <div class="two-col">
+    <!-- CART ITEMS -->
+    <div>
+      <div id="cart-items"></div>
+      <div id="cart-empty" style="display:none;text-align:center;padding:60px 0">
+        <p style="font-size:20px;margin-bottom:12px">Your cart is empty</p>
+        <a href="index.html" class="btn btn--primary">Continue Shopping</a>
+      </div>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div>
+      <div class="order-summary-box">
+        <h3 class="order-summary-box__title">Order Summary</h3>
+        <p class="order-summary-box__sub">Apply your monthly voucher to get more discount!</p>
+
+        <div class="voucher-input">
+          <input type="text" placeholder="Your voucher code" id="voucherInput">
+          <button onclick="applyVoucher()" class="voucher-btn">Apply</button>
+        </div>
+
+        <div id="summary-totals"></div>
+
+        <div class="notes-input">
+          <textarea placeholder="Write your notes here..." id="orderNotes"></textarea>
+        </div>
+
+        <a href="customer-info.html" class="btn btn--primary btn--full" style="margin-top:20px">
+          Proceed to Checkout
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY + BEST COMBINED -->
+  <section class="combined-section" style="padding:40px 0 60px;border-top:1px solid var(--border);margin-top:20px">
+    <div class="container">
+      <h2 style="font-size:22px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Best Combined With:</h2>
+      <p style="font-size:11px;color:var(--light-mid);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:28px">These combinations will make your home tone-sur-tone</p>
+      <div class="combined-mini-grid" id="combinedMini"></div>
+    </div>
+  </section>
+
+  <div id="why-root"></div>
+  <div id="footer-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

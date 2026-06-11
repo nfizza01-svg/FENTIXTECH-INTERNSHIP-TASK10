@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Review & Confirmation — Furnitur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/review.css">
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <div class="page-header">
+    <h1 class="page-header__title">Review and Confirmation</h1>
+    <p class="page-header__subtitle">Lookback one more time to confirm your address and all your products</p>
+  </div>
+
+  <div id="steps-root"></div>
+
+  <div class="two-col">
+    <div>
+      <div class="form-section__title">Shipping Information</div>
+      <div class="form-section__sub">Please check before you finalize your order</div>
+
+      <div class="info-card" id="shippingInfoCard">
+        <div class="info-card__loading">Loading...</div>
+      </div>
+
+      <div class="form-section__title" style="margin-top:36px">Payment Method</div>
+      <div class="form-section__sub">Please check before you finalize your order</div>
+
+      <div class="info-card" id="paymentInfoCard">
+        <div class="info-card__loading">Loading...</div>
+      </div>
+
+      <div style="margin-top:28px">
+        <button class="btn btn--primary" onclick="confirmOrder()">Confirm My Order</button>
+      </div>
+    </div>
+
+    <div id="order-sidebar-root"></div>
+  </div>
+
+  <div id="why-root"></div>
+  <div id="footer-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('navbar-root').innerHTML = renderNavbar();
+    document.getElementById('steps-root').innerHTML = renderCheckoutSteps(4);
+    document.getElementById('order-sidebar-root').innerHTML = renderOrderSidebar(true, 'Confirm My Order', 'javascript:confirmOrder()');
+    document.getElementById('why-root').innerHTML = renderWhySection();
+    document.getElementById('footer-root').innerHTML = renderFooter();
+    updateCartCount(); initSearch();
+
+    var customer = JSON.parse(localStorage.getItem('furnitur_customer') || '{}');
+    var shipping = JSON.parse(localStorage.getItem('furnitur_shipping') || '{}');
+
+    var shippingLabels = { dhl: 'DHL Express', fedex: 'FedEx', express: 'Express Expedition', jne: 'JNE Express', pos: 'POS Indonesia' };
+    
+    var shippingCost = getShippingCost();
+    var shippingCostText = shippingCost > 0 ? '$' + shippingCost.toFixed(2) : 'Free shipping';
+
+    document.getElementById('shippingInfoCard').innerHTML =
+      '<div class="info-card__dark">' +
+        '<div class="info-card__name">' + (customer.firstName || 'Jane') + ' ' + (customer.lastName || 'Cooper') + '<a href="customer-info.html" class="info-card__edit">✏</a></div>' +
+        '<div class="info-card__line">' + (customer.phone || '(480) 555-0103') + '</div>' +
+        '<div class="info-card__line">' + (customer.address || '2972 Westheimer Rd') + ', ' + (customer.city || 'Santa Ana') + ', ' + (customer.country || 'Illinois') + ' ' + (customer.zip || '85486') + '</div>' +
+      '</div>' +
+      '<div class="info-card__light">' +
+        '<div class="info-card__courier">' + (shippingLabels[shipping.shippingMethod] || 'FedEx') + '</div>' +
+        '<div class="info-card__eta">Estimated delivery time: Jul 20 – Aug 03</div>' +
+        '<span class="info-card__free">' + shippingCostText + '</span>' +
+      '</div>';
+
+    var paymentMethod = shipping.paymentMethod || 'cc';
+    var payHtml = '';
+    if (paymentMethod === 'cc') {
+      var ccType = 'MC';
+      var ccClass = 'mc';
+      var cleanCC = (shipping.ccNum || '').replace(/\s/g, '');
+      if (cleanCC.indexOf('4') === 0) {
+        ccType = 'VISA';
+        ccClass = 'visa';
+      }
+      payHtml = '<div class="info-card__light">' +
+        '<div class="payment-display">' +
+          '<span class="cc-icon-lg ' + ccClass + '">' + ccType + '</span>' +
+          '<div><div class="info-card__courier">Credit Card</div>' +
+          '<div class="info-card__eta">**** ' + (shipping.ccNum ? shipping.ccNum.slice(-4) : '7282') + '</div></div>' +
+          '<a href="shipping.html" class="info-card__edit">✏</a>' +
+        '</div></div>';
+    } else {
+      payHtml = '<div class="info-card__light"><div class="info-card__courier">PayPal</div>' +
+        '<div class="info-card__eta">' + (shipping.ppEmail || 'paypal@email.com') + '</div>' +
+        '<a href="shipping.html" class="info-card__edit">✏</a></div>';
+    }
+    document.getElementById('paymentInfoCard').innerHTML = payHtml;
+  });
+
+  function confirmOrder() {
+    // Save current cart before clearing
+    localStorage.setItem('furnitur_last_order', JSON.stringify(getCart()));
+    
+    // Clear cart and go to tracking
+    saveCart([]);
+    updateCartCount();
+    localStorage.setItem('furnitur_order_placed', 'true');
+    window.location.href = 'tracking.html';
+  }
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Furnitur — Your Future Interior</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <div id="navbar-root"></div>
+  <div id="mobile-nav-root"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__content">
+      <p class="hero__eyebrow">New Collection 2024</p>
+      <h1 class="hero__title">Your Future<br><em>Interior</em></h1>
+      <p class="hero__desc">Discover furniture that transforms your living space into a sanctuary of style and comfort. Handpicked for the modern home.</p>
+      <div class="hero__actions">
+        <a href="#shop" class="btn btn--primary">Shop Now</a>
+        <a href="#" class="btn btn--outline">View Lookbook</a>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__img-frame">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=85" alt="Modern living room" class="hero__img">
+        <div class="hero__badge">
+          <span class="hero__badge-num">500+</span>
+          <span class="hero__badge-text">Products Available</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO STRIP -->
+  <div class="promo-strip">
+    <span>✦ FREE SHIPPING ON ORDERS OVER $500</span>
+    <span>✦ 10% OFF YOUR FIRST ORDER</span>
+    <span>✦ 30-DAY EASY RETURNS</span>
+    <span>✦ FREE SHIPPING ON ORDERS OVER $500</span>
+    <span>✦ 10% OFF YOUR FIRST ORDER</span>
+    <span>✦ 30-DAY EASY RETURNS</span>
+  </div>
+
+  <!-- SHOP SECTION -->
+  <section class="shop-section" id="shop">
+    <div class="container">
+      <div class="shop-header">
+        <div>
+          <h2 class="shop-header__title">Our Collection</h2>
+          <p class="shop-header__sub">Curated pieces for the discerning home</p>
+        </div>
+        <div class="shop-header__right">
+          <div id="search-results-label" class="search-results-label" style="display:none"></div>
+        </div>
+      </div>
+
+      <!-- CATEGORY FILTERS -->
+      <div class="category-filters" id="categoryFilters"></div>
+
+      <!-- PRODUCTS GRID -->
+      <div class="products-grid" id="productsGrid"></div>
+
+      <div id="no-results" style="display:none;text-align:center;padding:60px 0;color:var(--light-mid);">
+        <p style="font-size:18px;margin-bottom:8px">No products found</p>
+        <p style="font-size:13px">Try a different search or category</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEST COMBINED -->
+  <section class="combined-section">
+    <div class="container">
+      <h2 class="combined-section__title">Best Combined With:</h2>
+      <p class="combined-section__sub">These combinations will make your home tone-sur-tone</p>
+      <div class="combined-grid" id="combinedGrid"></div>
+    </div>
+  </section>
+
+  <div id="why-root"></div>
+  <div id="footer-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

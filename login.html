@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Register — Furnitur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <div class="page-header">
+    <h1 class="page-header__title">Register to Furnitur</h1>
+    <p class="page-header__subtitle">Get Monthly Voucher with just one click!</p>
+  </div>
+
+  <div class="login-layout">
+    <!-- FORM SIDE -->
+    <div class="login-form">
+      <div class="form-section__title">Your Information</div>
+      <p class="form-section__sub">You already have an account? <a href="#" onclick="showSignIn()" style="text-decoration:underline;font-weight:600">Sign in here</a></p>
+
+      <div id="registerForm">
+        <div class="form-grid">
+          <div class="form-field"><input type="text" placeholder="Your name" id="regName"></div>
+          <div class="form-field"><input type="email" placeholder="E-mail" id="regEmail"></div>
+        </div>
+        <div class="form-grid form-grid--full">
+          <div class="form-field"><input type="tel" placeholder="Phone number" id="regPhone"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-field"><input type="password" placeholder="Password" id="regPass"></div>
+          <div class="form-field"><input type="password" placeholder="Reset Password" id="regPass2"></div>
+        </div>
+        <button class="btn btn--primary" style="margin-top:24px" onclick="register()">Create an account</button>
+      </div>
+
+      <div id="signInForm" style="display:none">
+        <div class="form-grid form-grid--full">
+          <div class="form-field"><input type="email" placeholder="E-mail" id="siEmail"></div>
+        </div>
+        <div class="form-grid form-grid--full">
+          <div class="form-field"><input type="password" placeholder="Password" id="siPass"></div>
+        </div>
+        <button class="btn btn--primary" style="margin-top:24px" onclick="signIn()">Sign in</button>
+        <p style="margin-top:16px;font-size:13px">Don't have an account? <a href="#" onclick="showRegister()" style="text-decoration:underline;font-weight:600">Register here</a></p>
+      </div>
+    </div>
+
+    <!-- PROMO SIDE -->
+    <div class="login-promo">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=85" alt="Pendant lights" class="login-promo__img">
+      <div class="login-promo__badge">
+        <span class="login-promo__hot">HOT</span>
+        <div class="login-promo__text">DISCOUNT<br>25% FOR<br>NEW<br>MEMBER</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="why-root"></div>
+  <div id="footer-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('navbar-root').innerHTML = renderNavbar();
+    document.getElementById('why-root').innerHTML = renderWhySection();
+    document.getElementById('footer-root').innerHTML = renderFooter();
+    updateCartCount(); initSearch();
+  });
+
+  function showSignIn() {
+    document.getElementById('registerForm').style.display = 'none';
+    document.getElementById('signInForm').style.display = 'block';
+  }
+  function showRegister() {
+    document.getElementById('registerForm').style.display = 'block';
+    document.getElementById('signInForm').style.display = 'none';
+  }
+  function register() {
+    var name = document.getElementById('regName').value;
+    var email = document.getElementById('regEmail').value;
+    var pass = document.getElementById('regPass').value;
+    var pass2 = document.getElementById('regPass2').value;
+    if (!name || !email || !pass) { showToast('Please fill in all fields.'); return; }
+    if (pass !== pass2) { showToast('Passwords do not match.'); return; }
+    localStorage.setItem('furnitur_user', JSON.stringify({ name: name, email: email }));
+    showToast('Account created! Welcome, ' + name + '!');
+    setTimeout(function() { window.location.href = 'index.html'; }, 1200);
+  }
+  function signIn() {
+    var email = document.getElementById('siEmail').value;
+    if (!email) { showToast('Please enter your email.'); return; }
+    showToast('Welcome back!');
+    setTimeout(function() { window.location.href = 'index.html'; }, 1200);
+  }
+  </script>
+</body>
+</html>

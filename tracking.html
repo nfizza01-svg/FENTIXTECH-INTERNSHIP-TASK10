@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Order Tracking — Furnitur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tracking.css">
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <div class="page-header">
+    <h1 class="page-header__title">Order Tracking</h1>
+    <p class="page-header__subtitle">Review your order and update shipping process</p>
+  </div>
+
+  <div class="two-col tracking-layout">
+    <!-- TRACKING INFO -->
+    <div>
+      <div class="form-section__title">Shipping In</div>
+      <div class="form-section__sub" id="trackingAddress">Will sent to 2972 Westheimer Rd, Santa Ana, Illinois 85486.</div>
+
+      <div class="tracking-timeline">
+        <div class="track-step track-step--done">
+          <div class="track-dot"></div>
+          <div class="track-content">
+            <div class="track-title">Order confirmed by Seller &amp; Furnitur system</div>
+            <div class="track-time">16 Jul 2024 – 08:00 PM</div>
+          </div>
+        </div>
+        <div class="track-step track-step--done">
+          <div class="track-dot"></div>
+          <div class="track-content">
+            <div class="track-title">Package received on DHL New York city</div>
+            <div class="track-time">16 Jul 2024 – 08:00 PM</div>
+          </div>
+        </div>
+        <div class="track-step track-step--done">
+          <div class="track-dot"></div>
+          <div class="track-content">
+            <div class="track-title">Package send from DHL New York city</div>
+            <div class="track-time">16 Jul 2024 – 08:00 PM</div>
+          </div>
+        </div>
+        <div class="track-step track-step--done">
+          <div class="track-dot"></div>
+          <div class="track-content">
+            <div class="track-title">Package arrive on DHL Washington DC</div>
+            <div class="track-time">17 Jul 2024 – 10:00 AM</div>
+          </div>
+        </div>
+        <div class="track-step track-step--active">
+          <div class="track-dot"></div>
+          <div class="track-content">
+            <div class="track-title">Package will send to your home by our courier (James)</div>
+            <div class="track-time">Estimated: 18 Jul 2024 – 02:00 PM</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="support-box">
+        <div class="support-box__title">Have been trouble on your package?</div>
+        <div class="support-box__sub">You can call us. We can help solve your problem</div>
+        <button class="btn btn--outline" style="margin-top:16px">Support me</button>
+      </div>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div>
+      <div class="order-sidebar">
+        <div class="order-sidebar__title">Your Order</div>
+        <div class="order-sidebar__sub">Review all the products you want to buy</div>
+        <div id="tracking-order-items"></div>
+        <div id="tracking-totals"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('navbar-root').innerHTML = renderNavbar();
+    document.getElementById('footer-root').innerHTML = renderFooter();
+    updateCartCount(); initSearch();
+
+    // Fallback demo items if no order placed
+    var demoItems = [
+      { id: 1, name: 'Mordern Black Standing Metal Light', price: 235.41, image: PRODUCTS[0].image, qty: 1 },
+      { id: 2, name: 'Mordern Black Hanging Light', price: 35.73, image: PRODUCTS[1].image, qty: 3 },
+      { id: 3, name: 'Mordern Black Circle Clock', price: 352.41, image: PRODUCTS[2].image, qty: 1 }
+    ];
+
+    var lastOrder = JSON.parse(localStorage.getItem('furnitur_last_order') || '[]');
+    var isDemo = (lastOrder.length === 0);
+    var items = isDemo ? demoItems : lastOrder;
+
+    var customer = JSON.parse(localStorage.getItem('furnitur_customer') || '{}');
+    if (customer.address) {
+      document.getElementById('trackingAddress').textContent = 'Will sent to ' + customer.address + ', ' + customer.city + ', ' + customer.country + ' ' + customer.zip + '.';
+    }
+
+    var itemsHtml = items.map(function(item) {
+      return '<div class="order-item">' +
+        '<img src="' + item.image + '" alt="' + item.name + '" class="order-item__img">' +
+        '<div><div class="order-item__name">' + item.name + '</div>' +
+        '<div class="order-item__meta">' + item.qty + ' item' + (item.qty > 1 ? 's' : '') + '</div>' +
+        '<div class="order-item__price">$' + (item.price * item.qty).toFixed(2) + '</div>' +
+        '</div></div>';
+    }).join('');
+    document.getElementById('tracking-order-items').innerHTML = itemsHtml;
+
+    var subtotal = items.reduce(function(s, i) { return s + i.price * i.qty; }, 0);
+    var discountRate = isDemo ? 0.10 : getDiscountRate();
+    var shippingCost = isDemo ? 0.00 : getShippingCost();
+    var discount = subtotal * discountRate;
+    var discountPercent = (discountRate * 100).toFixed(0);
+    var total = subtotal - discount + shippingCost;
+
+    var shippingText = shippingCost > 0 ? '$' + shippingCost.toFixed(2) : 'Free shipping';
+
+    document.getElementById('tracking-totals').innerHTML =
+      '<div class="order-totals">' +
+      '<div class="order-total-row"><span>Subtotal</span><span>$' + subtotal.toFixed(2) + '</span></div>' +
+      '<div class="order-total-row"><span>Shipping</span><span>' + shippingText + '</span></div>' +
+      '<div class="order-total-row"><span>Price</span><span>$' + (subtotal + shippingCost).toFixed(2) + '</span></div>' +
+      '<div class="order-total-row order-total-row--discount"><span>Discount ' + discountPercent + '%</span><span>-$' + discount.toFixed(2) + '</span></div>' +
+      '<div class="order-total-row order-total-row--total"><span>Total Price</span><span>$' + total.toFixed(2) + '</span></div>' +
+      '</div>';
+  });
+  </script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shipping & Payment — Furnitur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shipping.css">
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <div class="page-header">
+    <h1 class="page-header__title">Shipping & Payment</h1>
+    <p class="page-header__subtitle">Choose the payment and shipping method you want</p>
+  </div>
+
+  <div id="steps-root"></div>
+
+  <div class="two-col">
+    <div>
+      <!-- SHIPPING SERVICE -->
+      <div class="form-section__title">Shipping Service</div>
+      <div class="form-section__sub">Choose one best shipping service across your needs.</div>
+
+      <div class="shipping-options" id="shippingOptions">
+        <label class="shipping-option shipping-option--selected">
+          <input type="radio" name="shipping" value="dhl" checked>
+          <div class="shipping-option__content">
+            <div class="shipping-option__name">DHL Express</div>
+            <div class="shipping-option__eta">Estimated delivery time: Jul 20 – Aug 03</div>
+          </div>
+          <div class="shipping-option__price free">Free shipping</div>
+        </label>
+        <label class="shipping-option">
+          <input type="radio" name="shipping" value="fedex">
+          <div class="shipping-option__content">
+            <div class="shipping-option__name">FedEx</div>
+            <div class="shipping-option__eta">Estimated delivery time: Jul 20 – Aug 03</div>
+          </div>
+          <div class="shipping-option__price">$25.00</div>
+        </label>
+        <label class="shipping-option">
+          <input type="radio" name="shipping" value="express">
+          <div class="shipping-option__content">
+            <div class="shipping-option__name">Express Expedition</div>
+            <div class="shipping-option__eta">Estimated delivery time: Jul 20 – Aug 03</div>
+          </div>
+          <div class="shipping-option__price">$35.00</div>
+        </label>
+        <label class="shipping-option">
+          <input type="radio" name="shipping" value="jne">
+          <div class="shipping-option__content">
+            <div class="shipping-option__name">JNE Express</div>
+            <div class="shipping-option__eta">Estimated delivery time: Jul 20 – Aug 03</div>
+          </div>
+          <div class="shipping-option__price">$35.00</div>
+        </label>
+        <label class="shipping-option">
+          <input type="radio" name="shipping" value="pos">
+          <div class="shipping-option__content">
+            <div class="shipping-option__name">POS Indonesia</div>
+            <div class="shipping-option__eta">Estimated delivery time: Jul 20 – Aug 03</div>
+          </div>
+          <div class="shipping-option__price">$35.00</div>
+        </label>
+      </div>
+
+      <!-- PAYMENT METHOD -->
+      <div class="form-section__title" style="margin-top:40px">Payment Method</div>
+      <div class="form-section__sub">Choose what service you want for your transaction</div>
+
+      <div class="payment-methods">
+        <label class="payment-option payment-option--selected" id="payCC">
+          <input type="radio" name="payment" value="cc" checked onchange="togglePayment('cc')">
+          <div class="payment-option__content">
+            <div class="payment-option__title">Credit Card</div>
+            <div class="payment-option__icons">
+              <span class="cc-icon mc">MC</span>
+              <span class="cc-icon visa">VISA</span>
+            </div>
+            <div class="payment-option__desc">You can use all credit card service. We can accept Visa and Master Card.</div>
+          </div>
+        </label>
+        <label class="payment-option" id="payPP">
+          <input type="radio" name="payment" value="paypal" onchange="togglePayment('paypal')">
+          <div class="payment-option__content">
+            <div class="payment-option__title">Paypal</div>
+            <div class="payment-option__icons"><span class="cc-icon pp">P</span></div>
+            <div class="payment-option__desc">Insert your account email of paypal. We will process your payment.</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="cc-form" id="ccForm">
+        <div class="form-section__sub" style="margin-top:20px;margin-bottom:16px">Provide your information</div>
+        <div class="form-grid form-grid--full">
+          <div class="form-field"><input type="text" placeholder="Cardholder name" id="ccName"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-field"><input type="text" placeholder="Card number" id="ccNum" maxlength="19"></div>
+        </div>
+        <div class="form-grid form-grid--3">
+          <div class="form-field"><input type="text" placeholder="Month" id="ccMonth"></div>
+          <div class="form-field"><input type="text" placeholder="Year" id="ccYear"></div>
+          <div class="form-field"><input type="text" placeholder="CVV" id="ccCvv" maxlength="4"></div>
+        </div>
+      </div>
+
+      <div class="pp-form" id="ppForm" style="display:none">
+        <div class="form-section__sub" style="margin-top:20px;margin-bottom:16px">Your PayPal email</div>
+        <div class="form-field"><input type="email" placeholder="PayPal email address" id="ppEmail"></div>
+      </div>
+
+      <div style="margin-top:28px">
+        <button class="btn btn--primary" onclick="continueToReview()">Review Your Order</button>
+      </div>
+    </div>
+
+    <div id="order-sidebar-root"></div>
+  </div>
+
+  <div id="why-root"></div>
+  <div id="footer-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('navbar-root').innerHTML = renderNavbar();
+    document.getElementById('steps-root').innerHTML = renderCheckoutSteps(3);
+    
+    // Set default shipping method if not present
+    var shipping = JSON.parse(localStorage.getItem('furnitur_shipping') || '{}');
+    if (!shipping.shippingMethod) {
+      shipping.shippingMethod = 'dhl';
+      localStorage.setItem('furnitur_shipping', JSON.stringify(shipping));
+    } else {
+      // Pre-select the saved shipping method
+      var savedRadio = document.querySelector('input[name="shipping"][value="' + shipping.shippingMethod + '"]');
+      if (savedRadio) {
+        savedRadio.checked = true;
+        document.querySelectorAll('.shipping-option').forEach(function(opt) { opt.classList.remove('shipping-option--selected'); });
+        savedRadio.closest('.shipping-option').classList.add('shipping-option--selected');
+      }
+    }
+    
+    document.getElementById('order-sidebar-root').innerHTML = renderOrderSidebar(false,'','');
+    document.getElementById('why-root').innerHTML = renderWhySection();
+    document.getElementById('footer-root').innerHTML = renderFooter();
+    updateCartCount(); initSearch();
+
+    // Prefill shipping/payment details if saved
+    if (shipping.paymentMethod) {
+      togglePayment(shipping.paymentMethod);
+      var paymentRadio = document.querySelector('input[name="payment"][value="' + shipping.paymentMethod + '"]');
+      if (paymentRadio) paymentRadio.checked = true;
+    }
+    ['ccName', 'ccNum', 'ccMonth', 'ccYear', 'ccCvv', 'ppEmail'].forEach(function(k) {
+      if (shipping[k] && document.getElementById(k)) {
+        document.getElementById(k).value = shipping[k];
+      }
+    });
+
+    // Shipping option active state
+    document.querySelectorAll('.shipping-option input').forEach(function(radio) {
+      radio.addEventListener('change', function() {
+        document.querySelectorAll('.shipping-option').forEach(function(opt) { opt.classList.remove('shipping-option--selected'); });
+        radio.closest('.shipping-option').classList.add('shipping-option--selected');
+        
+        // Save shipping method immediately in localStorage so sidebar can read it
+        var shipping = JSON.parse(localStorage.getItem('furnitur_shipping') || '{}');
+        shipping.shippingMethod = radio.value;
+        localStorage.setItem('furnitur_shipping', JSON.stringify(shipping));
+        
+        // Re-render sidebar
+        document.getElementById('order-sidebar-root').innerHTML = renderOrderSidebar(false,'','');
+      });
+    });
+
+    // Format card number
+    var ccNum = document.getElementById('ccNum');
+    if (ccNum) ccNum.addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g,'').replace(/(.{4})/g,'$1 ').trim();
+    });
+  });
+
+  function togglePayment(method) {
+    document.getElementById('ccForm').style.display = method === 'cc' ? 'block' : 'none';
+    document.getElementById('ppForm').style.display = method === 'paypal' ? 'block' : 'none';
+    document.getElementById('payCC').classList.toggle('payment-option--selected', method === 'cc');
+    document.getElementById('payPP').classList.toggle('payment-option--selected', method === 'paypal');
+  }
+
+  function continueToReview() {
+    var shipping = document.querySelector('input[name="shipping"]:checked');
+    var payment = document.querySelector('input[name="payment"]:checked');
+    
+    var shippingMethod = shipping ? shipping.value : 'dhl';
+    var paymentMethod = payment ? payment.value : 'cc';
+    
+    var data = {
+      shippingMethod: shippingMethod,
+      paymentMethod: paymentMethod
+    };
+    
+    var hasError = false;
+    
+    // Clear previous errors
+    var inputs = ['ccName', 'ccNum', 'ccMonth', 'ccYear', 'ccCvv', 'ppEmail'];
+    inputs.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.style.borderBottomColor = '';
+    });
+    
+    if (paymentMethod === 'cc') {
+      var ccName = document.getElementById('ccName').value.trim();
+      var ccNum = document.getElementById('ccNum').value.trim();
+      var ccMonth = document.getElementById('ccMonth').value.trim();
+      var ccYear = document.getElementById('ccYear').value.trim();
+      var ccCvv = document.getElementById('ccCvv').value.trim();
+      
+      data.ccName = ccName;
+      data.ccNum = ccNum;
+      data.ccMonth = ccMonth;
+      data.ccYear = ccYear;
+      data.ccCvv = ccCvv;
+      
+      if (!ccName) {
+        document.getElementById('ccName').style.borderBottomColor = 'var(--red)';
+        hasError = true;
+      }
+      
+      var cleanNum = ccNum.replace(/\s/g, '');
+      if (!ccNum || cleanNum.length < 13 || isNaN(cleanNum)) {
+        document.getElementById('ccNum').style.borderBottomColor = 'var(--red)';
+        hasError = true;
+      }
+      
+      var monthVal = parseInt(ccMonth, 10);
+      if (!ccMonth || isNaN(monthVal) || monthVal < 1 || monthVal > 12) {
+        document.getElementById('ccMonth').style.borderBottomColor = 'var(--red)';
+        hasError = true;
+      }
+      
+      var yearVal = parseInt(ccYear, 10);
+      var currentYear = new Date().getFullYear();
+      var currentYearShort = currentYear % 100;
+      if (!ccYear || isNaN(yearVal) || (ccYear.length === 2 && yearVal < currentYearShort) || (ccYear.length === 4 && yearVal < currentYear) || (ccYear.length !== 2 && ccYear.length !== 4)) {
+        document.getElementById('ccYear').style.borderBottomColor = 'var(--red)';
+        hasError = true;
+      }
+      
+      if (!ccCvv || ccCvv.length < 3 || ccCvv.length > 4 || isNaN(ccCvv)) {
+        document.getElementById('ccCvv').style.borderBottomColor = 'var(--red)';
+        hasError = true;
+      }
+      
+    } else {
+      var ppEmail = document.getElementById('ppEmail').value.trim();
+      data.ppEmail = ppEmail;
+      
+      var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!ppEmail || !emailRegex.test(ppEmail)) {
+        document.getElementById('ppEmail').style.borderBottomColor = 'var(--red)';
+        hasError = true;
+      }
+    }
+    
+    if (hasError) {
+      showToast('Please check your payment details.');
+      return;
+    }
+    
+    var existing = JSON.parse(localStorage.getItem('furnitur_shipping') || '{}');
+    var merged = Object.assign({}, existing, data);
+    localStorage.setItem('furnitur_shipping', JSON.stringify(merged));
+    
+    window.location.href = 'review.html';
+  }
+  </script>
+
+</body>
+</html>

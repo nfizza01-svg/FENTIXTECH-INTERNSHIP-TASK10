@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Customer Information — Furnitur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <div class="page-header">
+    <h1 class="page-header__title">Customer Information</h1>
+    <p class="page-header__subtitle">Provide your received information to complete the process</p>
+  </div>
+
+  <div id="steps-root"></div>
+
+  <div class="two-col">
+    <!-- FORM -->
+    <div>
+      <div class="form-section__title">Your Information</div>
+      <div class="form-section__sub">Add your name, phone number and address.</div>
+
+      <div class="form-grid">
+        <div class="form-field"><label>First Name</label><input type="text" placeholder="Your first name" id="firstName"></div>
+        <div class="form-field"><label>Last Name</label><input type="text" placeholder="Your last name" id="lastName"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-field"><label>Email</label><input type="email" placeholder="Your email" id="email"></div>
+        <div class="form-field"><label>Phone Number</label><input type="tel" placeholder="Phone number" id="phone"></div>
+      </div>
+      <div class="form-grid form-grid--3">
+        <div class="form-field"><label>Country</label><input type="text" placeholder="Country" id="country"></div>
+        <div class="form-field"><label>City</label><input type="text" placeholder="City" id="city"></div>
+        <div class="form-field"><label>ZIP Code</label><input type="text" placeholder="ZIP Code" id="zip"></div>
+      </div>
+      <div class="form-grid form-grid--full">
+        <div class="form-field"><label>Address Details</label><input type="text" placeholder="Address details" id="address"></div>
+      </div>
+
+      <div style="margin-top:24px">
+        <button class="btn btn--primary" onclick="continueToShipping()">Continue to Shipping</button>
+      </div>
+    </div>
+
+    <!-- ORDER -->
+    <div id="order-sidebar-root"></div>
+  </div>
+
+  <div id="why-root"></div>
+  <div id="footer-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('navbar-root').innerHTML = renderNavbar();
+    document.getElementById('steps-root').innerHTML = renderCheckoutSteps(2);
+    document.getElementById('order-sidebar-root').innerHTML = renderOrderSidebar(false,'','');
+    document.getElementById('why-root').innerHTML = renderWhySection();
+    document.getElementById('footer-root').innerHTML = renderFooter();
+    updateCartCount(); initSearch();
+
+    // Pre-fill if saved
+    var saved = JSON.parse(localStorage.getItem('furnitur_customer') || '{}');
+    ['firstName','lastName','email','phone','country','city','zip','address'].forEach(function(k) {
+      if (saved[k]) document.getElementById(k).value = saved[k];
+    });
+  });
+
+  function continueToShipping() {
+    var fields = ['firstName','lastName','email','phone','country','city','zip','address'];
+    var data = {};
+    var hasError = false;
+    fields.forEach(function(k) {
+      var val = document.getElementById(k).value.trim();
+      data[k] = val;
+      if (!val && k !== 'zip' && k !== 'address') {
+        document.getElementById(k).style.borderBottomColor = 'var(--red)';
+        hasError = true;
+      } else {
+        document.getElementById(k).style.borderBottomColor = '';
+      }
+    });
+    if (hasError) { showToast('Please fill in all required fields.'); return; }
+    localStorage.setItem('furnitur_customer', JSON.stringify(data));
+    window.location.href = 'shipping.html';
+  }
+  </script>
+</body>
+</html>
